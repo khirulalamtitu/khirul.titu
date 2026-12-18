@@ -3,1098 +3,650 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Khirul Titu — Engineer & Researcher</title>
+<title>Md Khirul Alam Titu | Bioelectronics, University of Nebraska-Lincoln</title>
+<meta name="description" content="Md Khirul Alam Titu is a Ph.D. researcher in Chemical and Biomolecular Engineering at the University of Nebraska-Lincoln, building gold nanoparticle-network transistors that read bacterial activity in real time.">
+<meta property="og:title" content="Md Khirul Alam Titu">
+<meta property="og:description" content="Ph.D. researcher in bioelectronics at the University of Nebraska-Lincoln.">
+<meta property="og:image" content="https://khirultitu.com/images/aiche-2026.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #C8982A;
-    --gold-light: #E8B84B;
-    --gold-pale: #FDF6E3;
-    --ink: #0F0E0B;
-    --ink-mid: #3A3830;
-    --ink-soft: #7A7568;
-    --paper: #FAFAF7;
-    --paper-warm: #F4F2EC;
-    --border: rgba(15,14,11,0.10);
-    --serif: 'Instrument Serif', Georgia, serif;
-    --sans: 'DM Sans', sans-serif;
-    --mono: 'JetBrains Mono', monospace;
+    --ink: #16181d;
+    --ink-2: #3d4250;
+    --ink-3: #6b7180;
+    --line: #e6e4df;
+    --bg: #fcfbf8;
+    --bg-2: #f4f2ed;
+    --accent: #b3121b;
+    --accent-soft: #fbeeee;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --w: 1080px;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--sans);
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ── NOISE TEXTURE ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 999;
-    opacity: 0.4;
-  }
-
-  /* ── NAVIGATION ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 0 3rem;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(250,250,247,0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    transition: box-shadow 0.3s;
-  }
-
-  nav.scrolled { box-shadow: 0 4px 32px rgba(15,14,11,0.06); }
-
-  .nav-logo {
-    font-family: var(--serif);
-    font-size: 18px;
-    color: var(--ink);
-    text-decoration: none;
-    letter-spacing: -0.02em;
-  }
-  .nav-logo em { color: var(--gold); font-style: normal; }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--ink); }
-
-  .nav-cta {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--paper);
-    background: var(--ink);
-    padding: 8px 18px;
-    border-radius: 40px;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .nav-cta:hover { background: var(--ink-mid); transform: translateY(-1px); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    padding-top: 64px;
-  }
-
-  .hero-left {
-    padding: 8rem 5rem 6rem 3rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-right: 1px solid var(--border);
-  }
-
-  .hero-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.2s;
-  }
-
-  .hero-name {
-    font-family: var(--serif);
-    font-size: clamp(3rem, 5vw, 5rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.35s;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-bio {
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--ink-mid);
-    max-width: 440px;
-    margin-bottom: 2.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.5s;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.65s;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 40px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,14,11,0.2); }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border: 1px solid var(--border);
-    color: var(--ink);
-    border-radius: 40px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .btn-secondary:hover { background: var(--paper-warm); border-color: var(--gold); }
-
-  .hero-contact-row {
-    margin-top: 3rem;
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.8s;
-  }
-
-  .contact-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .contact-chip:hover { color: var(--gold); }
-  .contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-  .hero-right {
-    background: var(--paper-warm);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-right::before {
-    content: '';
-    position: absolute;
-    top: 3rem; left: 3rem;
-    width: 120px; height: 120px;
-    border-radius: 50%;
-    border: 1px solid var(--gold-light);
-    opacity: 0.4;
-  }
-  .hero-right::after {
-    content: '';
-    position: absolute;
-    bottom: 6rem; right: 4rem;
-    width: 60px; height: 60px;
-    border: 1px solid var(--gold);
-    opacity: 0.25;
-    transform: rotate(45deg);
-  }
-
-  .hero-photo-wrap {
-    position: relative;
-    z-index: 2;
-    width: 300px;
-    height: 300px;
-    opacity: 0;
-    animation: fadeUp 1s ease forwards 0.4s;
-  }
-
-  /* Decorative animated ring */
-  .hero-photo-wrap::before {
-    content: '';
-    position: absolute;
-    inset: -15px;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    opacity: 0.3;
-    animation: pulse 4s infinite ease-in-out;
-  }
-
-  .hero-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 6px solid var(--paper);
-    box-shadow: 0 20px 48px rgba(15,14,11,0.12);
-    display: block;
-  }
-
-  /* ── SECTION BASE ── */
-  section {
-    padding: 6rem 3rem;
-  }
-
-  .section-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 1.5rem;
-    margin-bottom: 3.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .section-number {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-  }
-
-  .section-title {
-    font-family: var(--serif);
-    font-size: 2.2rem;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  /* ── ABOUT / SKILLS ── */
-  .about-section { background: var(--paper); }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
-
-  .about-text p { color: var(--ink-mid); margin-bottom: 1rem; }
-
-  .skills-group { margin-bottom: 2rem; }
-  .skills-group-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.75rem;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .skill-tag {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 5px 12px;
-    border-radius: 40px;
-    border: 1px solid var(--border);
-    color: var(--ink-mid);
-    background: var(--paper);
-    transition: border-color 0.2s, color 0.2s, background 0.2s;
-  }
-  .skill-tag:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
-
-  /* ── EXPERIENCE ── */
-  .experience-section { background: var(--paper-warm); }
-
-  .timeline {
-    position: relative;
-    padding-left: 2rem;
-  }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--border);
-  }
-
-  .timeline-item {
-    position: relative;
-    padding-bottom: 3rem;
-  }
-  .timeline-item:last-child { padding-bottom: 0; }
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -2.45rem;
-    top: 8px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--paper-warm);
-    border: 2px solid var(--border);
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .timeline-item:hover::before {
-    border-color: var(--gold);
-    background: var(--gold-pale);
-  }
-
-  .timeline-meta {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.25rem;
-  }
-  .timeline-role {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    color: var(--ink);
-  }
-  .timeline-date {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-    margin-left: auto;
-  }
-  .timeline-org {
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-bottom: 0.75rem;
-  }
-  .timeline-list {
-    list-style: none;
-    padding: 0;
-  }
-  .timeline-list li {
-    font-size: 13.5px;
-    color: var(--ink-mid);
-    padding: 3px 0 3px 1.25rem;
-    position: relative;
-  }
-  .timeline-list li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-    font-size: 11px;
-  }
-
-  /* ── PROJECTS ── */
-  .projects-section { background: var(--paper); }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .project-card {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.75rem;
-    background: var(--paper);
-    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-    cursor: default;
-    position: relative;
-    overflow: hidden;
-  }
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-  .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 48px rgba(15,14,11,0.08);
-    border-color: rgba(200,152,42,0.3);
-  }
-  .project-card:hover::before { opacity: 1; }
-
-  .project-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--gold-pale);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-    font-size: 18px;
-  }
-
-  .project-title {
-    font-family: var(--serif);
-    font-size: 1.05rem;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-  }
-
-  .project-desc {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    line-height: 1.6;
-    margin-bottom: 1rem;
-  }
-
-  .project-focus {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    text-transform: uppercase;
-    line-height: 1.5;
-  }
-
-  /* ── PUBLICATIONS ── */
-  .publications-section { background: var(--paper-warm); }
-
-  .pub-list { list-style: none; }
-  .pub-item {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
-  }
-  .pub-item:last-child { border-bottom: none; }
-
-  .pub-year {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-    padding-top: 2px;
-  }
-  .pub-title {
-    font-family: var(--serif);
-    font-size: 1rem;
-    color: var(--ink);
-    margin-bottom: 0.25rem;
-    line-height: 1.4;
-  }
-  .pub-venue {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-  }
-  .pub-type {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-top: 6px;
-  }
-  .pub-type.talk { background: rgba(200,152,42,0.12); color: var(--gold); }
-  .pub-type.poster { background: rgba(15,14,11,0.06); color: var(--ink-soft); }
-  .pub-type.paper { background: rgba(200,152,42,0.2); color: #9a6e18; }
-
-  /* ── EDUCATION ── */
-  .education-section { background: var(--paper); }
-
-  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-
-  .edu-card {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 2rem;
-    background: var(--paper);
-    position: relative;
-    overflow: hidden;
-  }
-  .edu-card::after {
-    content: '';
-    position: absolute;
-    bottom: -20px;
-    right: -20px;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    border: 1px solid var(--gold-light);
-    opacity: 0.25;
-  }
-  .edu-degree {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-  }
-  .edu-school { font-size: 13.5px; color: var(--ink-mid); margin-bottom: 0.25rem; }
-  .edu-year {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-  }
-  .edu-gpa {
-    display: inline-block;
-    margin-top: 0.75rem;
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 4px 10px;
-    background: var(--gold-pale);
-    color: var(--gold);
-    border-radius: 4px;
-    letter-spacing: 0.06em;
-  }
-
-  /* ── LEADERSHIP ── */
-  .leadership-section { background: var(--paper-warm); }
-
-  .leadership-list { list-style: none; }
-  .leadership-list li {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
-    color: var(--ink-mid);
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-  }
-  .leadership-list li::before {
-    content: '◆';
-    font-size: 8px;
-    color: var(--gold);
-    flex-shrink: 0;
-  }
-  .leadership-list li:last-child { border-bottom: none; }
-
-  /* ── CONTACT / FOOTER ── */
-  .footer-section {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 5rem 3rem;
-    text-align: center;
-  }
-
-  .footer-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .footer-headline {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    color: var(--paper);
-    letter-spacing: -0.03em;
-    margin-bottom: 1.5rem;
-    line-height: 1.1;
-  }
-
-  .footer-headline em { font-style: italic; color: var(--gold-light); }
-
-  .footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    margin-bottom: 3rem;
-  }
-
-  .footer-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: rgba(250,250,247,0.6);
-    text-decoration: none;
-    transition: color 0.2s;
-    letter-spacing: 0.02em;
-  }
-  .footer-links a:hover { color: var(--gold-light); }
-  .footer-links svg { width: 14px; height: 14px; }
-
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 2rem;
-    font-size: 12px;
-    color: rgba(250,250,247,0.35);
-    font-family: var(--mono);
-    letter-spacing: 0.04em;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.3; }
-    50% { transform: scale(1.05); opacity: 0.5; }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    nav { padding: 0 1.5rem; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 6rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
-    .hero-right { min-height: 360px; padding: 3rem 1.5rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .projects-grid { grid-template-columns: 1fr 1fr; }
-    .edu-grid { grid-template-columns: 1fr; }
-    section { padding: 4rem 1.5rem; }
-  }
-  @media (max-width: 600px) {
-    .projects-grid { grid-template-columns: 1fr; }
-    .pub-item { grid-template-columns: 1fr; gap: 0.25rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: var(--sans); font-size: 15.5px; line-height: 1.65; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  em.sp { font-style: italic; }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(252,251,248,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { max-width: var(--w); margin: 0 auto; padding: 0 1.5rem; height: 56px; display: flex; align-items: center; gap: 2rem; }
+  .nav-name { font-family: var(--serif); font-weight: 600; font-size: 17px; text-decoration: none; white-space: nowrap; }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 13px; color: var(--ink-3); text-decoration: none; white-space: nowrap; transition: color .15s; }
+  .nav-links a:hover, .nav-links a.on { color: var(--accent); }
+
+  /* HERO */
+  .hero { max-width: var(--w); margin: 0 auto; padding: 4.5rem 1.5rem 3.5rem; display: grid; grid-template-columns: 240px 1fr; gap: 3.5rem; align-items: start; }
+  .portrait { width: 240px; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; background: var(--bg-2); box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(22,24,29,.35); }
+  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; }
+  .hero .role { margin-top: .7rem; font-size: 15px; color: var(--ink-2); }
+  .hero .role a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .hero .role a:hover { border-color: var(--accent); }
+  .bio { margin-top: 1.4rem; max-width: 640px; color: var(--ink-2); }
+  .bio p + p { margin-top: .8rem; }
+  .bio strong { font-weight: 600; color: var(--ink); }
+  .links { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; text-decoration: none; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; transition: border-color .15s, color .15s; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn svg { width: 14px; height: 14px; }
+  .interests { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; }
+  .interests span.lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: .3rem; }
+  .chip { font-size: 12.5px; padding: 3px 10px; border-radius: 4px; background: var(--bg-2); color: var(--ink-2); }
+
+  /* SECTIONS */
+  section.s { border-top: 1px solid var(--line); }
+  .s-in { max-width: var(--w); margin: 0 auto; padding: 3.5rem 1.5rem; display: grid; grid-template-columns: 200px 1fr; gap: 3rem; }
+  .s-in > *, .hero > *, .f-in > * { min-width: 0; }
+  .s-h { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding-top: .35rem; }
+  .s-h small { display: block; margin-top: .4rem; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ink-3); line-height: 1.5; }
+  h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.005em; }
+
+  /* NEWS */
+  .news { list-style: none; }
+  .news li { display: grid; grid-template-columns: 92px 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+  .news li:last-child { border-bottom: 0; }
+  .news time { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 2px; }
+  .news .hl { color: var(--accent); font-weight: 600; }
+  .news.collapsed li.more { display: none; }
+  .toggle { margin-top: .8rem; font-size: 13px; color: var(--ink-3); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
+  .toggle:hover { color: var(--accent); }
+
+  /* RESEARCH */
+  .rs + .rs { margin-top: 3rem; padding-top: 3rem; border-top: 1px dashed var(--line); }
+  .rs p { margin-top: .6rem; color: var(--ink-2); max-width: 680px; }
+  .rs .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .35rem; }
+  .figrow { margin-top: 1.4rem; display: grid; gap: .6rem; }
+  .figrow.c3 { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); }
+  .figrow.c2 { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+  figure { position: relative; }
+  figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; background: var(--bg-2); cursor: zoom-in; }
+  .figrow figure { aspect-ratio: 4/3; }
+  figcaption { font-size: 12px; color: var(--ink-3); margin-top: .35rem; line-height: 1.45; }
+  .figrow figure { display: flex; flex-direction: column; }
+  .figrow figure img { flex: 1; min-height: 0; }
+  .methods { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+
+  /* PUBLICATIONS */
+  .pubs { list-style: none; }
+  .pub { display: grid; grid-template-columns: 92px 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .pub:first-child { padding-top: 0; }
+  .pub:last-child { border-bottom: 0; }
+  .pub .yr { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 3px; }
+  .pub .t { font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; }
+  .pub .a { font-size: 13.5px; color: var(--ink-2); margin-top: .2rem; }
+  .pub .a b { font-weight: 600; color: var(--ink); }
+  .pub .v { font-size: 13px; color: var(--ink-3); margin-top: .1rem; }
+  .badge { display: inline-block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 7px; border-radius: 3px; margin-top: .45rem; margin-right: .35rem; background: var(--bg-2); color: var(--ink-3); }
+  .badge.talk { background: var(--accent-soft); color: var(--accent); }
+  .badge.award { background: #fff6dd; color: #8a6200; }
+
+  /* HONORS */
+  .honors { list-style: none; }
+  .honors li { display: grid; grid-template-columns: 92px 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px dashed var(--line); }
+  .honors li:last-child { border-bottom: 0; }
+  .honors time { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 2px; }
+  .honors b { font-weight: 600; }
+  .honors span { display: block; font-size: 13px; color: var(--ink-3); }
+
+  /* PROJECTS */
+  .feat { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2rem; align-items: start; }
+  .feat + .feat { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px dashed var(--line); }
+  .video { position: relative; display: block; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: #111; }
+  .video img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s, transform .4s; }
+  .video:hover img { opacity: 1; transform: scale(1.02); }
+  .video .play { position: absolute; inset: 0; display: grid; place-items: center; }
+  .video .play i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .video .play svg { width: 20px; height: 20px; margin-left: 3px; fill: var(--accent); }
+  .video .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: .6rem .8rem; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .6rem; }
+  .feat p { margin-top: .5rem; color: var(--ink-2); font-size: 14.5px; }
+  .feat ul { margin-top: .7rem; padding-left: 1.1rem; color: var(--ink-2); font-size: 14px; }
+  .feat ul li { margin: .2rem 0; }
+  .feat .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .35rem; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .6rem; }
+  .thumbs a { aspect-ratio: 1; display: block; border-radius: 3px; overflow: hidden; background: var(--bg-2); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .mini { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px dashed var(--line); display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.4rem 2rem; }
+  .mini h4 { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+  .mini p { font-size: 13.5px; color: var(--ink-2); margin-top: .2rem; }
+  .mini .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; color: var(--ink-3); margin-top: .35rem; }
+  .more-link { display: inline-block; margin-top: 2rem; font-size: 13.5px; color: var(--ink-2); }
+  .more-link a { color: var(--accent); text-underline-offset: 3px; }
+
+  /* EXPERIENCE */
+  .job + .job { margin-top: 1.8rem; }
+  .job-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
+  .job-h h3 { font-size: 1.1rem; }
+  .job-h time { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .job .org { font-size: 13.5px; color: var(--ink-3); }
+  .job ul { margin-top: .5rem; padding-left: 1.1rem; color: var(--ink-2); font-size: 14px; }
+  .job ul li { margin: .15rem 0; }
+
+  /* SERVICE */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .plain { list-style: none; }
+  .plain li { padding: .5rem 0; border-bottom: 1px dashed var(--line); font-size: 14px; color: var(--ink-2); }
+  .plain li:last-child { border-bottom: 0; }
+  .plain b { color: var(--ink); font-weight: 600; }
+  .sub-h { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; margin-bottom: .5rem; }
+
+  /* GALLERY */
+  .gallery { columns: 3 220px; column-gap: .7rem; }
+  .gallery figure { break-inside: avoid; margin-bottom: .9rem; }
+  .gallery img { height: auto; }
+
+  /* EDUCATION */
+  .edu + .edu { margin-top: 1.4rem; }
+  .edu .d { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; }
+  .edu .o { font-size: 14px; color: var(--ink-2); }
+  .edu .m { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--line); background: var(--bg-2); }
+  .f-in { max-width: var(--w); margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 200px 1fr; gap: 3rem; }
+  .f-in p { color: var(--ink-2); max-width: 600px; }
+  .f-in .links { margin-top: 1rem; }
+  .copy { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin-top: 2rem; }
+
+  /* LIGHTBOX */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(12,13,16,.92); display: none; align-items: center; justify-content: center; padding: 2rem; flex-direction: column; gap: .8rem; cursor: zoom-out; }
+  .lb.open { display: flex; }
+  .lb img { max-height: 84vh; max-width: 92vw; object-fit: contain; border-radius: 3px; }
+  .lb p { color: #ddd; font-size: 13px; max-width: 760px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
+    .portrait { width: 180px; }
+    .s-in, .f-in { grid-template-columns: 1fr; gap: 1.2rem; padding: 2.6rem 1.25rem; }
+    .feat, .two { grid-template-columns: 1fr; gap: 1.4rem; }
+    .figrow.c3 { grid-template-columns: 1fr 1fr; }
+    .figrow.c3 figure:first-child { grid-column: 1 / -1; }
+    .nav-in { gap: 1rem; }
+  }
+  @media (max-width: 520px) {
+    .news li, .pub, .honors li { grid-template-columns: 1fr; gap: .1rem; }
+    .figrow.c2 { grid-template-columns: 1fr; }
+    .gallery { columns: 2; column-gap: .5rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="mainNav">
-  <a href="#" class="nav-logo">Khirul<em>.</em></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#education">Education</a></li>
-  </ul>
-  <a href="mailto:khirul.titu@outlook.com" class="nav-cta">Get in touch</a>
+<nav class="nav">
+  <div class="nav-in">
+    <a href="#top" class="nav-name">Khirul Titu</a>
+    <ul class="nav-links">
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-left">
-    <div class="hero-eyebrow">Engineer · Researcher · Inventor</div>
-    <h1 class="hero-name">Md Khirul<br>Alam <em>Titu</em></h1>
-    <p class="hero-bio">
-      Researcher and engineer with 3+ years in microfabrication, bioelectronic device development, and project management.
-    </p>
-    <div class="hero-actions">
-      <a href="#experience" class="btn-primary">
-        View Experience
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-          </div>
-    <div class="hero-contact-row">
-      <a href="/cdn-cgi/l/email-protection#711a191803041d5f05180504311e04051d1e1e1a5f121e1c" class="contact-chip">
-        <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 6l7 4 7-4" stroke="currentColor" stroke-width="1.2"/></svg>
-        <span class="__cf_email__" data-cfemail="b9d2d1d0cbccd597cdd0cdccf9d6cccdd5d6d6d297dad6d4">&#160;khirul.titu@outlook.com</span>
-      </a>
-      <a href="tel:5312482659" class="contact-chip">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M3 2h2.5l1 3-1.5 1.5a9 9 0 005 5L11.5 10l3 1V13.5A1.5 1.5 0 0113 15C6.4 15 1 9.6 1 3A1.5 1.5 0 012.5 1.5L3 2z" stroke="currentColor" stroke-width="1.2"/></svg>
-        (531) 248-2659
-      </a>
-      <a href="https://linkedin.com/in/khairulalam01" target="_blank" class="contact-chip">
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.3 1H2.7C1.8 1 1 1.8 1 2.7v10.6c0 .9.8 1.7 1.7 1.7h10.6c.9 0 1.7-.8 1.7-1.7V2.7C15 1.8 14.2 1 13.3 1zM5.3 12.7H3.3V6.3h2v6.4zm-1-7.3c-.7 0-1.2-.5-1.2-1.2C3.1 3.5 3.6 3 4.3 3c.7 0 1.2.5 1.2 1.2 0 .7-.5 1.2-1.2 1.2zm8.4 7.3h-2V9.5c0-.8-.3-1.3-1-1.3-.5 0-.9.4-1 .8v3.7H6.7V6.3h2V7c.4-.5 1-.9 1.8-.9 1.3 0 2.2.9 2.2 2.7v3.9z"/></svg>
-        LinkedIn
-      </a>
-      <span class="contact-chip">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zM2 8h4m4 0h4M8 2v12M4 4.5A9 9 0 018 6a9 9 0 014-1.5M4 11.5A9 9 0 008 10a9 9 0 004 1.5" stroke="currentColor" stroke-width="1.2"/></svg>
-        Lincoln, NE 68503
-      </span>
+<header class="hero" id="top">
+  <img class="portrait" src="https://i.imgur.com/kCm8wFg.jpg" alt="Portrait of Md Khirul Alam Titu">
+  <div>
+    <h1>Md Khirul Alam Titu</h1>
+    <div class="role">Ph.D. Researcher, Chemical &amp; Biomolecular Engineering<br>University of Nebraska-Lincoln · Advisor: Prof. Ravi Saraf</div>
+    <div class="bio">
+      <p>I build <strong>electrochemical transistors that listen to living cells</strong>. My Ph.D. work turns bacterial activity into an electrical signal, so we can watch how bacteria respond to an antibiotic in real time and without labels, instead of waiting a day or more for a culture to grow. The goal is a fast, low-cost test for <strong>antibiotic resistance</strong>.</p>
+      <p>The devices are <strong>gold nanoparticle-network transistors</strong>, and I take them from process flow to data: photolithography and laser direct-write in an ISO-7 cleanroom, sputtered thin films, SEM/EDX failure analysis, custom measurement electronics, and the yield statistics that decide whether a signal is real. Before graduate school I spent three years in GMP pharmaceutical manufacturing, qualifying equipment and running root-cause analysis. As an electrical engineering undergraduate I led electrical integration for <strong>RIBO</strong>, Bangladesh's first social humanoid robot.</p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="mailto:mtitu2@huskers.unl.edu"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.3"/></svg>Email</a>
+      <a class="btn" id="cv-link" href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none"><path d="M4 1.5h5.5L13 5v9.5H4z" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5V5h4M6 8.5h5M6 11h5" stroke="currentColor" stroke-width="1.3"/></svg>CV</a>
+      <a class="btn" href="https://linkedin.com/in/khirultitu" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.3 1H2.7C1.8 1 1 1.8 1 2.7v10.6c0 .9.8 1.7 1.7 1.7h10.6c.9 0 1.7-.8 1.7-1.7V2.7C15 1.8 14.2 1 13.3 1zM5.3 12.7H3.3V6.3h2v6.4zm-1-7.3c-.7 0-1.2-.5-1.2-1.2C3.1 3.5 3.6 3 4.3 3c.7 0 1.2.5 1.2 1.2 0 .7-.5 1.2-1.2 1.2zm8.4 7.3h-2V9.5c0-.8-.3-1.3-1-1.3-.5 0-.9.4-1 .8v3.7H6.7V6.3h2V7c.4-.5 1-.9 1.8-.9 1.3 0 2.2.9 2.2 2.7v3.9z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://sites.google.com/view/mdtitu/projects" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4.5h4l1.5 1.5H14v7.5H2z" stroke="currentColor" stroke-width="1.3"/></svg>Project archive</a>
+    </div>
+    <div class="interests">
+      <span class="lbl">Interests</span>
+      <span class="chip">Bioelectronics</span>
+      <span class="chip">Electrochemical transistors</span>
+      <span class="chip">Biosensors</span>
+      <span class="chip">Antimicrobial resistance</span>
+      <span class="chip">Micro/nanofabrication</span>
+      <span class="chip">Process &amp; yield</span>
+      <span class="chip">Device physics</span>
     </div>
   </div>
+</header>
 
-  <div class="hero-right">
-    <div class="hero-photo-wrap">
-      <img src="https://imgur.com/kCm8wFg.jpg" alt="Khirul Titu" class="hero-photo">
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT / SKILLS -->
-<section class="about-section" id="about">
-  <div class="section-grid">
-    <div class="section-header reveal">
-      <span class="section-number">01</span>
-      <h2 class="section-title">About</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>
-
-  <span style="color: #C9962A; font-weight: bold; font-size: 2em; font-family: 'Palatino Linotype', Georgia, serif; font-style: italic; letter-spacing: 2px;">I'm</span> a Graduate Researcher in Chemical and Biomolecular Engineering at the University of Nebraska–Lincoln, working at the intersection of biology and electronics — designing and building biosensors to detect and measure biological signals. In the lab, it's hands-on, iterative work: prototyping and testing custom microdevices where electrical engineering meets life science. That overlap is what drives me.
-
-</p>
-        <p>With a BSc in Electrical and Electronic Engineering and 3+ years as an Electrical Engineer in advanced manufacturing, I bring real-world instincts to research — experience that shaped how I approach and solve complex problems.</p>
-        <p>I'm drawn to problems that sit at disciplinary boundaries, where engineering tools can unlock new possibilities in science and medicine. If you're working on bioelectronics, biosensing, or applied engineering research, I'd love to connect — or if you're simply curious about the world and enjoy discussing ideas, my DMs are always open. You can also reach me at khirul.titu [at] outlook.com</p>
-      </div>
-      <div class="reveal">
-        <div class="skills-group">
-          <div class="skills-group-label">Fabrication &amp; Characterization</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Photolithography</span>
-            <span class="skill-tag">Thin-film deposition</span>
-            <span class="skill-tag">SEM/EDX</span>
-            <span class="skill-tag">Electrochemistry</span>
-          </div>
-        </div>
-        <div class="skills-group">
-          <div class="skills-group-label">Software &amp; Tools</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">MATLAB</span>
-            <span class="skill-tag">C/C++</span>
-            <span class="skill-tag">COMSOL</span>
-            <span class="skill-tag">PCB Design</span>
-            <span class="skill-tag">OriginPro</span>
-          </div>
-      </div>
+<!-- NEWS -->
+<section class="s" id="news">
+  <div class="s-in">
+    <div class="s-h">News</div>
+    <div>
+      <ul class="news collapsed" id="newsList">
+        <li><time>Nov 2026</time><div>Gave <b>two oral talks at the AIChE Annual Meeting</b> in Minneapolis: one on the gold nanoparticle percolation transistor, one on real-time detection of antibiotic action on <em class="sp">E. coli</em>.</div></li>
+        <li><time>Nov 2026</time><div>Received the <span class="hl">Chancellor's Graduate Research Grant (CGRG) Travel Award</span> from UNL's Graduate Student Assembly.</div></li>
+        <li><time>Fall 2026</time><div>Teaching assistant for CHME 442, Chemical Reaction Engineering: taught class sessions for 30 students.</div></li>
+        <li><time>2026</time><div>Paper on an integrated metallic electrochemical field-effect transistor gated by percolation path topology submitted; under review.</div></li>
+        <li><time>Apr 2026</time><div>Won <span class="hl">2nd place in the 3 Minute Thesis (3MT) competition</span>, Department of Chemical &amp; Biomolecular Engineering.</div></li>
+        <li><time>Apr 2026</time><div>Received an <span class="hl">Honorable Mention</span> in the College of Engineering Graduate Poster Competition at UNL Research Days 2026.</div></li>
+        <li><time>2026</time><div>As president of the CHME Graduate Student Association, hosted an industry session with Novonesis leaders for chemical engineering students.</div></li>
+        <li class="more"><time>Oct 2025</time><div>Presented "A Living Transistor to Sense Bacterial Metabolism with Molecular Precision" at UNL's 3MT competition.</div></li>
+        <li class="more"><time>Summer 2025</time><div>Co-developed a modular version of SEED, a laser-based optoelectrochemical surface metrology instrument, with Vajra Instruments.</div></li>
+        <li class="more"><time>2025</time><div>Elected president of the Chemical &amp; Biomolecular Engineering Graduate Student Association.</div></li>
+        <li class="more"><time>Mar 2025</time><div>Session talk on LeFET, a non-invasive diagnostic technique for antibiotic resistance, at the UNL Graduate Student Symposium.</div></li>
+        <li class="more"><time>Dec 2024</time><div>Poster on living transistors for microbial electrophysiology at the UNL Microbiology Research Symposium.</div></li>
+      </ul>
+      <button class="toggle" id="newsToggle" type="button">Show older news</button>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="experience-section" id="experience">
-  <div class="section-grid">
-    <div class="section-header reveal">
-      <span class="section-number">02</span>
-      <h2 class="section-title">Experience</h2>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <div class="timeline-meta">
-          <span class="timeline-role">Graduate Research Assistant</span>
-          <span class="timeline-date">06/2023 — Current</span>
+<!-- RESEARCH -->
+<section class="s" id="research">
+  <div class="s-in">
+    <div class="s-h">Research</div>
+    <div>
+      <div class="rs">
+        <div class="tag">Ph.D. thesis · Saraf Lab, UNL</div>
+        <h3>Living transistors: reading antibiotic response in minutes</h3>
+        <p>Bacteria keep an electrical potential across their membrane, and antibiotics disrupt it long before cells stop dividing. I couple live <em class="sp">E. coli</em> to the channel of an electrochemical transistor so that changes in that bioelectric activity show up directly as changes in current. Because the readout is label-free and continuous, it can show whether a drug is working in real time rather than after an overnight culture.</p>
+        <div class="figrow c2">
+          <figure><img src="images/aiche-talk-title.jpg" alt="Title slide of AIChE 2026 talk" loading="lazy" style="object-position:20% 75%"><figcaption>AIChE 2026 Annual Meeting, Minneapolis: Electrochemical and Magnetic Biosensing session.</figcaption></figure>
+          <figure><img src="images/aiche-results.jpg" alt="Transconductance results slide" loading="lazy" style="object-position:85% 50%"><figcaption>Device-to-device consistency: ten devices share one transconductance curve.</figcaption></figure>
         </div>
-        <div class="timeline-org">University of Nebraska-Lincoln · Lincoln, NE</div>
-        <ul class="timeline-list">
-          <li>Developed high-gain (~10<sup>5</sup>) biological sensor field-effect transistors (FETs).</li>
-          <li>Designed photolithography masks and performed thin-film deposition on silicon.</li>
-          <li>Used SEM/EDX to correlate electrical behavior with material defects and composition.</li>
-          <li>Performed statistical analysis of device data to assess variability and performance trends.</li>
-          <li>Investigated root causes of performance degradation and supported design mitigations.</li>
-          <li>Managed research lab operations and mentored six undergraduate researchers.</li>
-        </ul>
       </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-meta">
-          <span class="timeline-role">Graduate Teaching Assistant</span>
-          <span class="timeline-date">08/2024 — 12/2024</span>
+      <div class="rs">
+        <div class="tag">Device engineering</div>
+        <h3>Nanoparticle-network transistors, from process flow to yield</h3>
+        <p>A network of gold nanoparticles can act as a transistor channel whose conduction depends on the topology of its percolation paths, which an electrolyte gate can modulate. I build these devices with multi-step process flows in the ISO-7 cleanroom at the Nebraska Center for Materials and Nanoscience: photolithography, laser direct-write (Heidelberg DWL 66FS) and RF magnetron sputtering. I defined good-device criteria and ran yield analysis that brought usable device yield to <strong>80%</strong>, and I separate device noise from biological signal using SEM, EDX and electrical testing. I have also fabricated multiplexed DNA-microarray gold electrodes.</p>
+        <div class="figrow c3">
+          <figure><img src="images/cleanroom-wafer.jpg" alt="Patterned device wafer in the cleanroom" loading="lazy" style="object-position:center 30%"><figcaption>A patterned device wafer in the NCMN cleanroom.</figcaption></figure>
+          <figure><img src="images/gold-wafer.jpg" alt="Gold-coated silicon wafer" loading="lazy"><figcaption>100 nm gold film sputtered on silicon (AJA sputtering system).</figcaption></figure>
+          <figure><img src="images/sputter-plasma.jpg" alt="Sputtering plasma" loading="lazy"><figcaption>Plasma during sputter deposition.</figcaption></figure>
         </div>
-        <div class="timeline-org">University of Nebraska-Lincoln · Lincoln, NE</div>
-        <ul class="timeline-list">
-          <li>Conducted tutorials on Python-based numerical modeling and engineering computation.</li>
-          <li>Assisted students with linear algebra, differential equations, and transform methods.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-meta">
-          <span class="timeline-role">Senior Executive Engineer</span>
-          <span class="timeline-date">01/2022 — 05/2023</span>
+        <div class="methods">
+          <span class="chip">Photolithography</span><span class="chip">Laser direct-write</span><span class="chip">RF sputtering</span><span class="chip">SEM/EDX</span><span class="chip">UV-Vis &amp; fluorescence</span><span class="chip">Yield analysis &amp; DOE</span><span class="chip">Python · MATLAB · COMSOL</span>
         </div>
-        <div class="timeline-org">Eskayef Pharmaceuticals Ltd. · Dhaka, Bangladesh</div>
-        <ul class="timeline-list">
-          <li>Led cross-functional sub-team supporting manufacturing.</li>
-          <li>Reduced unplanned downtime and increased production throughput by ~30%.</li>
-          <li>Supported equipment procurement, commissioning, and operational readiness.</li>
-        </ul>
       </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-meta">
-          <span class="timeline-role">Executive Engineer</span>
-          <span class="timeline-date">01/2020 — 12/2021</span>
-        </div>
-        <div class="timeline-org">Eskayef Pharmaceuticals Ltd. · Dhaka, Bangladesh</div>
-        <ul class="timeline-list">
-          <li>Owned commissioning, technical documentation (IQ/OQ, SOP development).</li>
-          <li>Collaborated with multidisciplinary teams on process optimization and continuous improvement.</li>
-        </ul>
+      <div class="rs">
+        <div class="tag">Instrumentation · Vajra Instruments, Summer 2025</div>
+        <h3>SEED: open, modular surface metrology</h3>
+        <p>As a volunteer engineering collaborator, I co-developed a modular version of SEED, a laser-based optoelectrochemical surface metrology instrument, for the company's R&amp;D. I built a Red Pitaya FPGA lock-in amplifier to replace the commercial benchtop unit in the detection chain, automated multi-site chip scanning, image analysis and data logging (Python/OpenCV, Raspberry Pi, Arduino), and trained the R&amp;D team to run the instrument.</p>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="projects-section" id="projects">
-  <div class="section-grid">
-    <div class="section-header reveal">
-      <span class="section-number">03</span>
-      <h2 class="section-title">Projects</h2>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-icon">🤖</div>
-        <div class="project-title">Chess Playing Robot</div>
-        <div class="project-desc">Autonomous robotic system integrating mechanical actuation, embedded control, and board-state logic to play chess against human opponents.</div>
-        <div class="project-focus">Robotic manipulation · Embedded control · Repeatability</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">🧠</div>
-        <div class="project-title">Social Humanoid Robot "RIBO"</div>
-        <div class="project-desc">Interactive humanoid robot integrating sensors, actuators, and embedded intelligence with validated human-robot interaction scenarios.</div>
-        <div class="project-focus">System integration · Embedded architecture · HRI</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">⌚</div>
-        <div class="project-title">Braille Watch</div>
-        <div class="project-desc">Wearable Braille-based watch on ATmega32u4 with DS1307 RTC over I2C, translating time to tactile Braille via PWM servo control.</div>
-        <div class="project-focus">Wearable · ATmega32u4 · I2C · Low-power</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">👁</div>
-        <div class="project-title">Face Recognition Software</div>
-        <div class="project-desc">PC-based real-time face recognition using Python and OpenCV with Tkinter GUI, validated across varying lighting conditions.</div>
-        <div class="project-focus">Computer vision · OpenCV · Python · GUI</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">🎸</div>
-        <div class="project-title">Laser Guitar</div>
-        <div class="project-desc">Opto-electronic musical instrument using laser beams and photodetectors. Analog signal conditioning converts beam interruptions to sound.</div>
-        <div class="project-focus">Optical sensing · Analog front-end · Embedded firmware</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">🚁</div>
-        <div class="project-title">Multi-Platform UAV Design</div>
-        <div class="project-desc">Built tri, quad, octo-copter and fixed-wing UAVs with integrated propulsion, embedded controllers, and full flight validation.</div>
-        <div class="project-focus">System architecture · Power systems · Flight validation</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">🔋</div>
-        <div class="project-title">UAV Power Management</div>
-        <div class="project-desc">Power supply and PDN architectures for battery-powered UAVs with efficiency optimization and noise/reliability assessment.</div>
-        <div class="project-focus">Power management · PDN design · Power integrity</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">🛰</div>
-        <div class="project-title">GPS Navigation System</div>
-        <div class="project-desc">GPS-based navigation subsystem for autonomous robots with waypoint tracking validated under real-world latency constraints.</div>
-        <div class="project-focus">Sensor integration · Navigation algorithms</div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-icon">🏠</div>
-        <div class="project-title">Home Automation System</div>
-        <div class="project-desc">Distributed automation platform with sensors, actuators, and embedded controllers emphasizing modularity and reliability.</div>
-        <div class="project-focus">Embedded systems · Automation · System integration</div>
-      </div>
-
     </div>
   </div>
 </section>
 
 <!-- PUBLICATIONS -->
-<section class="publications-section" id="publications">
-  <div class="section-grid">
-    <div class="section-header reveal">
-      <span class="section-number">04</span>
-      <h2 class="section-title">Publications &amp; Talks</h2>
-    </div>
-    <ul class="pub-list">
-
-      <li class="pub-item reveal">
-        <div class="pub-year">2025</div>
-        <div>
-          <div class="pub-title">A Living Transistor to Sense Bacterial Metabolism with Molecular Precision</div>
-          <div class="pub-venue">Three Minute Thesis (3MT) Competition · University of Nebraska-Lincoln · Oct 2025</div>
-          <span class="pub-type talk">Talk</span>
-        </div>
-      </li>
-
-      <li class="pub-item reveal">
-        <div class="pub-year">2025</div>
-        <div>
-          <div class="pub-title">LeFET: Development of a Non-Invasive Diagnostic Technique for Tackling Antibiotic Resistance</div>
-          <div class="pub-venue">Graduate Students Symposium · University of Nebraska-Lincoln · Mar 2025</div>
-          <span class="pub-type talk">Talk</span>
-        </div>
-      </li>
-
-      <li class="pub-item reveal">
-        <div class="pub-year">2024</div>
-        <div>
-          <div class="pub-title">Living Transistors for Non-Invasive Microbial Electrophysiology Measurements</div>
-          <div class="pub-venue">UNL Microbiology Research Symposium · Dec 2024</div>
-          <span class="pub-type poster">Poster</span>
-        </div>
-      </li>
-
-      <li class="pub-item reveal">
-        <div class="pub-year">2024</div>
-        <div>
-          <div class="pub-title">Laser-Assisted Microfabrication in the Development of Ultra-Sensitive Biosensors</div>
-          <div class="pub-venue">Graduate Research Day · University of Nebraska-Lincoln · Mar 2024</div>
-          <span class="pub-type poster">Poster</span>
-        </div>
-      </li>
-
-      <li class="pub-item reveal">
-        <div class="pub-year">2019</div>
-        <div>
-          <div class="pub-title">Titu, M. K. A., Hasan, S., Adnan, M. M. R.</div>
-          <div class="pub-venue">IEEE ICASERT 2019</div>
-          <span class="pub-type paper">Paper</span>
-        </div>
-      </li>
-
+<section class="s" id="publications">
+  <div class="s-in">
+    <div class="s-h">Publications<br>&amp; Talks</div>
+    <ul class="pubs">
+      <li class="pub"><div class="yr">2026</div><div>
+        <div class="t">An Integrated Metallic Electrochemical Field-Effect Transistor Gated by Modulating the Percolation Path Topology</div>
+        <div class="a"><b>K. A. Titu</b>, S. Vadnais, P. Wilson, J. K. Y. Ong, R. F. Saraf</div>
+        <div class="v">Under review</div>
+        <span class="badge">Journal article</span></div></li>
+      <li class="pub"><div class="yr">2026</div><div>
+        <div class="t">Gold Nanoparticle Percolation Transistor</div>
+        <div class="v">AIChE Annual Meeting, Minneapolis, MN · Nov 9, 2026</div>
+        <span class="badge talk">Oral talk</span></div></li>
+      <li class="pub"><div class="yr">2026</div><div>
+        <div class="t">Real-Time Label-Free Detection of Antibiotic Action on <em class="sp">Escherichia coli</em> with an Electrochemical Transistor</div>
+        <div class="a"><b>M. K. A. Titu</b>, J. Pfister, S. Vadnais, R. Saraf</div>
+        <div class="v">AIChE Annual Meeting, Minneapolis, MN · Electrochemical and Magnetic Biosensing · Nov 12, 2026</div>
+        <span class="badge talk">Oral talk</span></div></li>
+      <li class="pub"><div class="yr">2026</div><div>
+        <div class="t">Three Minute Thesis (3MT)</div>
+        <div class="v">Department of Chemical &amp; Biomolecular Engineering, University of Nebraska-Lincoln · Apr 2026</div>
+        <span class="badge talk">Talk</span><span class="badge award">2nd place</span></div></li>
+      <li class="pub"><div class="yr">2026</div><div>
+        <div class="t">UNL Research Days, College of Engineering Graduate Poster Competition</div>
+        <div class="v">University of Nebraska-Lincoln · Apr 2026</div>
+        <span class="badge">Poster</span><span class="badge award">Honorable mention</span></div></li>
+      <li class="pub"><div class="yr">2025</div><div>
+        <div class="t">A Living Transistor to Sense Bacterial Metabolism with Molecular Precision</div>
+        <div class="v">Three Minute Thesis (3MT) Competition, University of Nebraska-Lincoln · Oct 2025</div>
+        <span class="badge talk">Talk</span></div></li>
+      <li class="pub"><div class="yr">2025</div><div>
+        <div class="t">LeFET: Development of a Non-Invasive Diagnostic Technique for Tackling Antibiotic Resistance</div>
+        <div class="v">Graduate Student Symposium, University of Nebraska-Lincoln · Mar 2025</div>
+        <span class="badge talk">Talk</span></div></li>
+      <li class="pub"><div class="yr">2024</div><div>
+        <div class="t">Living Transistors for Noninvasive Microbial Electrophysiology Measurements</div>
+        <div class="a"><b>M. K. A. Titu</b>, J. Pfister, J. M. Lim, R. Saraf</div>
+        <div class="v">UNL Microbiology Research Symposium · Dec 2024</div>
+        <span class="badge">Poster</span></div></li>
+      <li class="pub"><div class="yr">2024</div><div>
+        <div class="t">Laser-Assisted Microfabrication in the Development of Ultra-Sensitive Biosensors</div>
+        <div class="v">Graduate Research Day, University of Nebraska-Lincoln · Mar 2024</div>
+        <span class="badge">Poster</span></div></li>
+      <li class="pub"><div class="yr">2019</div><div>
+        <div class="t">Impact of Increased Quantum Confinement on Gate Capacitance and Threshold Voltage of p-Channel Junctionless Transistor</div>
+        <div class="a"><b>M. K. A. Titu</b>, S. Hasan, M. M. R. Adnan</div>
+        <div class="v">IEEE International Conference on Advances in Science, Engineering and Robotics Technology (ICASERT) · 2019</div>
+        <span class="badge">Conference paper</span></div></li>
     </ul>
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section class="education-section" id="education">
-  <div class="section-grid">
-    <div class="section-header reveal">
-      <span class="section-number">05</span>
-      <h2 class="section-title">Education</h2>
-    </div>
-    <div class="edu-grid">
-      <div class="edu-card reveal">
-        <div class="edu-degree">M.Sc. in Chemical Engineering</div>
-        <div class="edu-school">University of Nebraska-Lincoln · Lincoln, NE</div>
-        <div class="edu-year">June 2024 — Expected May 2026</div>
-        <div class="edu-gpa">GPA: 3.8 / 4.0</div>
-      </div>
-      <div class="edu-card reveal">
-        <div class="edu-degree">B.Sc. in Electrical &amp; Electronic Engineering</div>
-        <div class="edu-school">Shahjalal University of Science and Technology · Sylhet, Bangladesh</div>
-        <div class="edu-year">Graduated Dec 2018</div>
-      </div>
-    </div>
-
-    <div style="margin-top: 3rem;">
-      <h3 style="font-family: var(--serif); font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--ink);">Leadership &amp; Service</h3>
-      <ul class="leadership-list reveal">
-        <li>President, Chemical and Biomolecular Engineering Graduate Student Association, 2025 – Present</li>
-        <li>Judge, Nebraska State High School VEX Robotics Competition, 2025</li>
-        <li>Treasurer, RoboSUST Robotics Club, 2017</li>
+<!-- HONORS -->
+<section class="s" id="honors">
+  <div class="s-in">
+    <div class="s-h">Honors</div>
+    <div>
+      <ul class="honors">
+        <li><time>2026</time><div><b>Chancellor's Graduate Research Grant (CGRG) Travel Award</b><span>Graduate Student Assembly, University of Nebraska-Lincoln · Nov 2026</span></div></li>
+        <li><time>2026</time><div><b>3 Minute Thesis (3MT) Competition, 2nd Place</b><span>Department of Chemical &amp; Biomolecular Engineering, UNL; the department recognizes two best presentations each year</span></div></li>
+        <li><time>2026</time><div><b>Honorable Mention, Graduate Poster Competition</b><span>UNL Research Days 2026, College of Engineering</span></div></li>
+        <li><time>2017</time><div><b>Champion, Robo Soccer Competition</b><span>ESAB Robotics Challenge</span></div></li>
       </ul>
-    </div>
-
-    <div style="margin-top: 3rem;">
-      <h3 style="font-family: var(--serif); font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--ink);">Certifications</h3>
-      <ul class="leadership-list reveal">
-        <li>Cleanroom Operating and Safety Training · Nebraska Center for Materials and Nanoscience, UNL · 2023</li>
-        <li>Industrial Technology Training in Electrical Engineering and Instrumentation · TICI · 2019</li>
-      </ul>
+      <div class="figrow c3" style="margin-top:1.4rem">
+        <figure><img src="images/3mt-with-advisor.jpg" alt="With advisor Prof. Ravi Saraf holding the 3MT certificate" loading="lazy" style="object-position:center 25%"><figcaption>With my advisor, Prof. Ravi Saraf, after the 2026 3MT.</figcaption></figure>
+        <figure><img src="images/cert-3mt-2026.jpg" alt="3MT 2nd place certificate" loading="lazy"><figcaption>3MT 2nd place, April 2026.</figcaption></figure>
+        <figure><img src="images/cert-research-days-2026.jpg" alt="Research Days honorable mention certificate" loading="lazy"><figcaption>Research Days honorable mention, April 2026.</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer-section">
-  <div class="footer-eyebrow">Open to opportunities</div>
-  <div class="footer-headline">Let's build something<br><em>remarkable</em> together.</div>
-  <div class="footer-links">
-    <a href="mailto:khirul.titu@outlook.com">
-      <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 6l7 4 7-4" stroke="currentColor" stroke-width="1.2"/></svg>
-      khirul.titu@outlook.com
-    </a>
-    <a href="http://www.khirultitu.com" target="_blank">
-      <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M2 8h12M8 2c-2 2-2 8 0 12M8 2c2 2 2 8 0 12" stroke="currentColor" stroke-width="1.2"/></svg>
-      khirultitu.com
-    </a>
-    <a href="https://linkedin.com/in/khairulalam01" target="_blank">
-      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.3 1H2.7C1.8 1 1 1.8 1 2.7v10.6c0 .9.8 1.7 1.7 1.7h10.6c.9 0 1.7-.8 1.7-1.7V2.7C15 1.8 14.2 1 13.3 1zM5.3 12.7H3.3V6.3h2v6.4zm-1-7.3c-.7 0-1.2-.5-1.2-1.2C3.1 3.5 3.6 3 4.3 3c.7 0 1.2.5 1.2 1.2 0 .7-.5 1.2-1.2 1.2zm8.4 7.3h-2V9.5c0-.8-.3-1.3-1-1.3-.5 0-.9.4-1 .8v3.7H6.7V6.3h2V7c.4-.5 1-.9 1.8-.9 1.3 0 2.2.9 2.2 2.7v3.9z"/></svg>
-      LinkedIn
-    </a>
-    <a href="tel:5312482659">
-      <svg viewBox="0 0 16 16" fill="none"><path d="M3 2h2.5l1 3-1.5 1.5a9 9 0 005 5L11.5 10l3 1V13.5A1.5 1.5 0 0113 15C6.4 15 1 9.6 1 3A1.5 1.5 0 012.5 1.5L3 2z" stroke="currentColor" stroke-width="1.2"/></svg>
-      (531) 248-2659
-    </a>
+<!-- PROJECTS -->
+<section class="s" id="projects">
+  <div class="s-in">
+    <div class="s-h">Projects<small>Engineering builds from RoboSUST, the robotics group at Shahjalal University of Science and Technology.</small></div>
+    <div>
+      <div class="feat">
+        <div>
+          <a class="video" href="https://www.youtube.com/watch?v=j4qcADmt_io" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/j4qcADmt_io/hqdefault.jpg" alt="RIBO social humanoid robot video" loading="lazy">
+            <span class="play"><i><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></i></span>
+            <span class="cap">RIBO: a social humanoid robot</span>
+          </a>
+          <div class="vids">
+            <a class="video" href="https://www.youtube.com/watch?v=zDVONMD3sUc" target="_blank" rel="noopener">
+              <img src="https://i.ytimg.com/vi/zDVONMD3sUc/hqdefault.jpg" alt="RIBO news video" loading="lazy">
+              <span class="play"><i style="width:40px;height:40px"><svg viewBox="0 0 20 20" style="width:15px;height:15px"><path d="M5 3l12 7-12 7z"/></svg></i></span>
+            </a>
+            <a href="images/ribo-1.jpg" class="video" data-hide><img src="images/ribo-1.jpg" alt="RIBO photo" loading="lazy" onerror="hideEl(this)"></a>
+          </div>
+        </div>
+        <div>
+          <div class="tag">Featured · Electrical integration lead, 11-member team</div>
+          <h3>RIBO, Bangladesh's first social humanoid robot</h3>
+          <p>An upper-torso humanoid that holds conversations in Bengali, funded by the Bangladesh Science Fiction Society for its annual Science Fiction Festival.</p>
+          <ul>
+            <li>24 degrees of freedom; Core 2 Duo with 6 GB RAM plus a dedicated hardware-control processor</li>
+            <li>Eye-mounted cameras for depth perception; Kinect microphone array for 3D sound localization</li>
+            <li>Facial-expression recognition (joy, sadness, neutral) with an SVM classifier; touch sensing in the right hand</li>
+            <li>Speech through text-to-speech; eye contact, handshakes, dancing and responding to its name</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div>
+          <a class="video" href="https://www.youtube.com/watch?v=DyCV5MLJsLw" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/DyCV5MLJsLw/hqdefault.jpg" alt="Chess-playing robot video" loading="lazy">
+            <span class="play"><i><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></i></span>
+            <span class="cap">Chess-playing robot</span>
+          </a>
+        </div>
+        <div>
+          <div class="tag">University-funded</div>
+          <h3>Chess-playing robot</h3>
+          <p>A robotic hand that plays chess against human opponents, combining mechanical actuation, embedded control and board-state logic, with attention to repeatable piece placement.</p>
+        </div>
+      </div>
+
+      <div class="feat" id="uav">
+        <div>
+          <a href="images/uav-1.jpg" class="video" style="background:var(--bg-2)"><img src="images/uav-1.jpg" alt="UAV built with SUST Robotics" loading="lazy" onerror="hideEl(this)"></a>
+          <div class="thumbs">
+            <a href="images/uav-2.jpg"><img src="images/uav-2.jpg" alt="UAV photo" loading="lazy" onerror="hideEl(this)"></a>
+            <a href="images/uav-3.jpg"><img src="images/uav-3.jpg" alt="UAV photo" loading="lazy" onerror="hideEl(this)"></a>
+            <a href="images/uav-4.jpg"><img src="images/uav-4.jpg" alt="UAV photo" loading="lazy" onerror="hideEl(this)"></a>
+            <a href="images/uav-5.jpg"><img src="images/uav-5.jpg" alt="UAV photo" loading="lazy" onerror="hideEl(this)"></a>
+          </div>
+        </div>
+        <div>
+          <div class="tag">SUST Robotics · Aeronautics group</div>
+          <h3>Multi-platform UAVs</h3>
+          <p>From my first year of university I built drones and their software with the aeronautics group: tri-, quad- and octo-copters and fixed-wing aircraft, taken through full flight validation.</p>
+          <ul>
+            <li>Integrated propulsion and embedded flight controllers</li>
+            <li>Power supply and power-distribution design for battery-powered UAVs, with efficiency, noise and reliability assessment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mini">
+        <div><h4>Braille watch</h4><p>Wearable that tells time in tactile Braille: ATmega32u4, DS1307 RTC over I2C, PWM servo actuation.</p><div class="k">Wearables · Low power</div></div>
+        <div><h4>Face recognition software</h4><p>Real-time recognition in Python and OpenCV with a Tkinter GUI, tested across lighting conditions.</p><div class="k">Computer vision</div></div>
+        <div><h4>Laser guitar</h4><p>Laser beams and photodetectors as strings; analog signal conditioning turns beam interruptions into sound.</p><div class="k">Optical sensing · Analog front end</div></div>
+        <div><h4>GPS navigation system</h4><p>Waypoint navigation for autonomous robots, validated under real-world latency.</p><div class="k">Sensor integration</div></div>
+        <div><h4>Home automation</h4><p>Modular network of sensors, actuators and embedded controllers.</p><div class="k">Embedded systems</div></div>
+      </div>
+      <div class="more-link">More photos and write-ups in my <a href="https://sites.google.com/view/mdtitu/projects" target="_blank" rel="noopener">project archive</a>.</div>
+    </div>
   </div>
-  <div class="footer-bottom">© 2025 Md Khirul Alam Titu · Lincoln, Nebraska</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="s" id="experience">
+  <div class="s-in">
+    <div class="s-h">Experience</div>
+    <div>
+      <div class="job">
+        <div class="job-h"><h3>Graduate Research Assistant</h3><time>Jun 2023 – present</time></div>
+        <div class="org">University of Nebraska-Lincoln · Saraf Lab, Chemical &amp; Biomolecular Engineering</div>
+        <ul>
+          <li>Develop multi-step BioFET process flows in an ISO-7 cleanroom (photolithography, laser direct-write, PVD sputtering).</li>
+          <li>Defined good-device criteria and ran yield analysis on nanoparticle-network FETs, reaching 80% usable device yield.</li>
+          <li>Root-caused device noise (device vs. biological sources) with SEM, EDX and electrical testing; validated corrective fixes.</li>
+          <li>Fabricated multiplexed DNA-microarray gold electrodes; mentored six undergraduate researchers.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-h"><h3>Volunteer Engineering Collaborator</h3><time>Summer 2025</time></div>
+        <div class="org">Vajra Instruments, Inc. · Lincoln, NE</div>
+        <ul>
+          <li>Co-developed a modular version of SEED, a laser-based optoelectrochemical surface metrology instrument, for company R&amp;D.</li>
+          <li>Built a Red Pitaya FPGA lock-in amplifier to replace the commercial benchtop unit in the detection chain.</li>
+          <li>Automated multi-site chip scanning, image analysis and data logging; trained the R&amp;D team on the instrument.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-h"><h3>Senior Executive Engineer</h3><time>Jan 2022 – May 2023</time></div>
+        <div class="org">Eskayef Pharmaceuticals Ltd. · Dhaka, Bangladesh · GMP, ISO 5–8 cleanrooms (US FDA / EU GMP)</div>
+        <ul>
+          <li>Led a cross-functional sub-team for FAT, IQ/OQ/PQ equipment qualification and commissioning of process equipment.</li>
+          <li>Directed root-cause analysis and CAPA programs for continuous improvement across GMP production lines.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-h"><h3>Executive Engineer</h3><time>2020 – Dec 2021</time></div>
+        <div class="org">Eskayef Pharmaceuticals Ltd. · Dhaka, Bangladesh</div>
+        <ul>
+          <li>Root-caused recurring equipment and process deviations; corrective actions raised line throughput by about 30% in the first year.</li>
+          <li>Qualified CSTRs, fluid bed dryers and sterile/solid-dosage equipment (IQ/OQ/PQ); set process windows and specifications.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING & SERVICE -->
+<section class="s" id="service">
+  <div class="s-in">
+    <div class="s-h">Teaching<br>&amp; Service</div>
+    <div class="two">
+      <div>
+        <div class="sub-h">Teaching &amp; mentoring</div>
+        <ul class="plain">
+          <li><b>CHME 442, Chemical Reaction Engineering</b>, Teaching Assistant, Fall 2026. Taught class sessions; graded and gave feedback to 30 students.</li>
+          <li><b>CHME 312, Chemical Engineering Computation</b>, Teaching Assistant, Fall 2024. Taught Python numerical methods to 33 students.</li>
+          <li><b>Research mentor</b> to six undergraduate researchers in the Saraf Lab.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-h">Leadership &amp; service</div>
+        <ul class="plain">
+          <li><b>President</b>, Chemical &amp; Biomolecular Engineering Graduate Student Association, 2025 – 2026</li>
+          <li><b>Judge</b>, Nebraska State High School VEX Robotics Competition, 2025</li>
+          <li><b>Electrical Integration Lead</b>, 24-DoF social humanoid robot RIBO (11-member team), SUST</li>
+          <li><b>Treasurer</b>, RoboSUST Robotics Club, 2017</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="s" id="gallery">
+  <div class="s-in">
+    <div class="s-h">Gallery</div>
+    <div class="gallery">
+      <figure><img src="images/aiche-2026.jpg" alt="At the AIChE 2026 Annual Meeting in Minneapolis" loading="lazy"><figcaption>AIChE Annual Meeting 2026, Minneapolis.</figcaption></figure>
+      <figure><img src="images/wafer.jpg" alt="First patterned wafer" loading="lazy"><figcaption>My first successful photolithography run.</figcaption></figure>
+      <figure><img src="images/talk-lefet-2025.jpg" alt="Presenting the LeFET talk" loading="lazy"><figcaption>LeFET session talk, UNL Graduate Student Symposium, 2025.</figcaption></figure>
+      <figure><img src="images/cleanroom-team.jpg" alt="In the NCMN cleanroom" loading="lazy"><figcaption>NCMN Nanofabrication Cleanroom, UNL.</figcaption></figure>
+      <figure><img src="images/award-3mt-2026.jpg" alt="Receiving the 3MT award" loading="lazy"><figcaption>Receiving the 3MT award, 2026.</figcaption></figure>
+      <figure><img src="images/poster-2024.jpg" alt="Living transistors poster" loading="lazy"><figcaption>Living transistors poster, UNL Microbiology Research Symposium, 2024.</figcaption></figure>
+      <figure><img src="images/spin-coat.jpg" alt="Wafer on a spin coater" loading="lazy"><figcaption>Spin-coating photoresist.</figcaption></figure>
+      <figure><img src="images/research-days-2026.jpg" alt="At UNL Research Days 2026" loading="lazy"><figcaption>UNL Research Days 2026.</figcaption></figure>
+      <figure><img src="images/talk-3mt.jpg" alt="3MT talk" loading="lazy"><figcaption>"What if we could detect antibiotic response in minutes?" (3MT).</figcaption></figure>
+      <figure><img src="images/gsa-novonesis.jpg" alt="CHME GSA industry event with Novonesis" loading="lazy"><figcaption>CHME GSA industry session with Novonesis.</figcaption></figure>
+      <figure><img src="images/aiche-badge.jpg" alt="AIChE 2026 speaker badge" loading="lazy"><figcaption>Speaker, AIChE 2026.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="s" id="education">
+  <div class="s-in">
+    <div class="s-h">Education</div>
+    <div>
+      <div class="edu">
+        <div class="d">Ph.D., Chemical &amp; Biomolecular Engineering</div>
+        <div class="o">University of Nebraska-Lincoln · Advisor: Prof. Ravi Saraf</div>
+        <div class="o" style="font-size:13.5px;color:var(--ink-3)">Nanoparticle-network transistors, microfabrication, process characterization, device yield</div>
+        <div class="m">Expected December 2027 · GPA 3.85 / 4.0</div>
+      </div>
+      <div class="edu">
+        <div class="d">M.Sc., Chemical Engineering</div>
+        <div class="o">University of Nebraska-Lincoln</div>
+        <div class="m">May 2026</div>
+      </div>
+      <div class="edu">
+        <div class="d">B.Sc., Electrical &amp; Electronic Engineering</div>
+        <div class="o">Shahjalal University of Science and Technology, Sylhet, Bangladesh</div>
+        <div class="o" style="font-size:13.5px;color:var(--ink-3)">Thesis: p-channel junctionless nanowire transistor (Schrödinger–Poisson device modeling)</div>
+        <div class="m">December 2018</div>
+      </div>
+      <div class="edu">
+        <div class="d" style="font-size:1rem">Certifications</div>
+        <div class="o">Cleanroom Operating and Safety Training, Nebraska Center for Materials and Nanoscience, UNL (2023) · Industrial Technology Training in Electrical Engineering and Instrumentation, TICI (2019)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-in">
+    <div class="s-h">Contact</div>
+    <div>
+      <p>I'm always glad to talk about bioelectronics, biosensing and diagnostics, or engineering at the boundary between devices and biology. The best way to reach me is email.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:mtitu2@huskers.unl.edu">mtitu2@huskers.unl.edu</a>
+        <a class="btn" href="mailto:khirul.titu@outlook.com">khirul.titu@outlook.com</a>
+        <a class="btn" href="https://linkedin.com/in/khirultitu" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="tel:5312482659">(531) 248-2659</a>
+      </div>
+      <div class="copy">© 2026 Md Khirul Alam Titu · Lincoln, Nebraska</div>
+    </div>
+  </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><p></p></div>
+
 <script>
-// Nav scroll effect
-const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
+// Hide photos that haven't been uploaded yet
+function hideEl(img) {
+  const box = img.closest('a') || img;
+  box.style.display = 'none';
+  const feat = img.closest('.feat');
+  if (feat) {
+    const media = feat.firstElementChild;
+    const visible = [...media.querySelectorAll('a')].some(a => a.style.display !== 'none');
+    if (!visible) { media.style.display = 'none'; feat.style.gridTemplateColumns = '1fr'; }
+  }
+}
+
+// Hide the CV button until cv.pdf exists in the repository
+fetch('cv.pdf', { method: 'HEAD' }).then(r => { if (!r.ok) document.getElementById('cv-link').style.display = 'none'; })
+  .catch(() => { document.getElementById('cv-link').style.display = 'none'; });
+
+// News: show older items on demand
+const newsList = document.getElementById('newsList');
+const newsToggle = document.getElementById('newsToggle');
+newsToggle.addEventListener('click', () => {
+  const collapsed = newsList.classList.toggle('collapsed');
+  newsToggle.textContent = collapsed ? 'Show older news' : 'Show less';
 });
 
-// Reveal on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+// Lightbox for figures and photo thumbnails
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+const lbCap = lb.querySelector('p');
+function openLb(src, cap) { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.add('open'); }
+document.querySelectorAll('figure img').forEach(img => {
+  img.addEventListener('click', () => {
+    const cap = img.parentElement.querySelector('figcaption');
+    openLb(img.src, cap ? cap.textContent : img.alt);
   });
-}, { threshold: 0.1 });
+});
+document.querySelectorAll('.thumbs a, a[data-hide], #uav > div > a.video').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); const img = a.querySelector('img'); openLb(img.src, img.alt); });
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Highlight the current section in the nav
+const links = [...document.querySelectorAll('.nav-links a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section[id]').forEach(s => io.observe(s));
 </script>
-
 </body>
 </html>
